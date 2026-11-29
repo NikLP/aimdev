@@ -7,7 +7,6 @@ part of the `aim` module.
 | File | What it does |
 | --- | --- |
 | `preflight.js` | Thin wrapper: sets the site root and Playwright path, then runs the pre-flight that ships with the recipe. |
-| `preflight.local.json` | This site's `publicUrl` and `localUrl`. |
 | `literals-eval/` | Gold sets, test pools and sweep results for the literals finder ([README](literals-eval/README.md)). |
 
 The demo itself (30 facts, eight literals, site name, chat persona and
@@ -18,14 +17,6 @@ Change the story there. The ingest test material is in the module's
 `tests/ingest-test/`.
 
 Run `node demo/preflight.js` before going on stage.
-
-## The public URL
-
-https://amaria.snake-amberjack.ts.net is a Tailscale Funnel to this laptop,
-so the laptop must be awake and online. `tailscale funnel status` shows it;
-after a reboot restart it with `tailscale funnel --bg
-https+insecure://127.0.0.1:443` (`.ddev/config.yaml` already lists the host
-in `additional_fqdns`).
 
 ## After a rebuild
 
@@ -50,8 +41,10 @@ values stand). The chat gate and finder values below were last measured on
 re-run `gold.nikblind.yml` and `gold.agentblind.yml` before relying on them.
 
 **AI defaults** (`/admin/config/ai/settings`, `ai.settings:default_providers`):
-Chat `amazeeio`, Decision endpoint, Embeddings `ollama` /
-`nomic_embed_text_latest`.
+Chat `openrouter` / `nvidia/nemotron-3-ultra-550b-a55b:free`, Decision
+endpoint, Embeddings `openai` / `text-embedding-3-small` (since
+2026-11-24; before that Chat `amazeeio` and Embeddings `ollama` /
+`nomic_embed_text_latest`, which the recipe's values are tuned to).
 
 **AIM settings** (`/admin/config/aim/settings`, `aim.settings`):
 
@@ -66,18 +59,23 @@ Chat `amazeeio`, Decision endpoint, Embeddings `ollama` /
 | Models > Grounded check > Time check | `time_check_mode` | Flag | Off | - |
 | Models > Grounded check > Time-bound threshold | `activities.grounding.time_threshold` | 0.3 | 0.3 | Decision endpoint (`subq-snap-1.2`, time gold set 2026-11-12, ADR-0057) |
 | (not on the form) | `activities.grounding.max_questions` | 16 | 16 | Decision endpoint's per-call question cap |
-| Consolidation > Comparison distance | `compare_distance` | 0.45 | 0.45 | `nomic-embed-text` |
-| Recall > Recall maximum distance | `recall_max_distance` | 0.60 (recipe) | 0.48 | `nomic-embed-text` |
-| Recall > Recall gap | `recall_gap` | 0 | 0 | `nomic-embed-text` |
+| Consolidation > Comparison distance | `compare_distance` | 0.50 (0.45 on nomic) | 0.45 | `text-embedding-3-small` (lifecycle pairs 2026-11-24, measured through re-embedded text; neighbors use the stored vector since 2026-11-27, 0.01-0.025 closer, so recheck on the next retune) |
+| Recall > Recall maximum distance | `recall_max_distance` | 0.66 (recipe sets 0.60, for nomic) | 0.48 | `text-embedding-3-small` ([recall-eval](recall-eval/README.md) 2026-11-24) |
+| Recall > Recall gap | `recall_gap` | 0.1 (0 on nomic) | 0 | `text-embedding-3-small` (recall-eval 2026-11-24) |
 | Recall > Include exact values in recall | `recall_literals` | on | on | Finder's `match_threshold` 0.8 (recipe) |
 | Logging & Debug > Log audit events | `log_audit` | on | off | - |
 | Logging & Debug > Log verbose detail | `log_verbose` | on | off | - |
+| Logging & Debug > Include query and fact text in verbose logs | `log_query_text` | on | off | - |
 
 The distance values also depend on MariaDB's cosine distance
 ([ADR-0019](../web/modules/custom/aim/adr/resolved/0019-recall-abstention-distance-cutoff.md)
 addendum for 0.52). Recall was loosened to 0.60 with no gap on 2026-10-27:
 the calling model judges relevance, and it still said "nothing recorded"
-for questions with no answer ([chat-eval](chat-eval/README.md)). The Verifier threshold field only shows
+for questions with no answer ([chat-eval](chat-eval/README.md)). On
+`text-embedding-3-small` distances run about 0.1 higher, so 0.60 kept only
+20 of 30 answerable questions whole; 0.66 with a 0.1 gap keeps 25 and
+returns nothing for 4 of 6 no-answer questions. Switching back to nomic
+means restoring 0.60 / 0 / 0.45. The Verifier threshold field only shows
 when the fieldset's Backend is Decision API.
 
 **Literals finder** (`/admin/config/literals/finder`,

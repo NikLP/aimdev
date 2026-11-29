@@ -5,7 +5,7 @@ php_version: "8.4"
 webserver_type: nginx-fpm
 xdebug_enabled: false
 additional_hostnames: []
-additional_fqdns: ["amaria.snake-amberjack.ts.net"]
+additional_fqdns: []
 database:
     type: mariadb
     version: "11.8"

@@ -19,9 +19,13 @@
  * Checks whether a distance band can tell a correction from a reworded
  * duplicate. Consolidation used to retire any pair under 0.09 (the removed
  * auto_threshold) with no model check; this measured that 8 of 10
- * contradictions fell inside it (2026-10-27). Uses the same embedding call
- * and distance as consolidation.
+ * contradictions fell inside it (2026-10-27). Embeds with the site's default
+ * Embeddings model, as the vector index does, and computes cosine distance,
+ * as MariaDB's index does: consolidation finds neighbors through the index,
+ * so has no in-process embedding helper to call.
  */
+
+use Drupal\ai\OperationType\Embeddings\EmbeddingsInput;
 
 $pairs = [
   'contradiction' => [
@@ -59,8 +63,18 @@ $pairs = [
 ];
 
 $service = \Drupal::service('aim.consolidation');
-$embed = (new ReflectionMethod($service, 'embedText'))->getClosure($service);
-$distance = (new ReflectionMethod($service, 'cosineDistance'))->getClosure($service);
+$embedding_default = \Drupal::service('ai.provider')->getDefaultProviderForOperationType('embeddings');
+$embedder = \Drupal::service('ai.provider')->createInstance($embedding_default['provider_id']);
+$embed = fn (string $text) => $embedder->embeddings(new EmbeddingsInput($text), $embedding_default['model_id'])->getNormalized();
+$distance = function (array $a, array $b): float {
+  $dot = $norm_a = $norm_b = 0.0;
+  foreach ($a as $i => $value) {
+    $dot += $value * $b[$i];
+    $norm_a += $value * $value;
+    $norm_b += $b[$i] * $b[$i];
+  }
+  return 1 - $dot / sqrt($norm_a * $norm_b);
+};
 $ground = in_array('ground', $extra ?? [], TRUE);
 $classify = $ground || in_array('classify', $extra ?? [], TRUE) ? (new ReflectionMethod($service, 'classifyPair'))->getClosure($service) : NULL;
 $verify = (new ReflectionMethod($service, 'modelConfirmsMerge'))->getClosure($service);

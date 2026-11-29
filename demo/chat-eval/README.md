@@ -71,3 +71,11 @@ a password" (now accepted by `scenarios.yml`). Failures:
 
 `free` did not reproduce the old Wi-Fi 0/5 (`aim_chatbot` CLAUDE.md): with
 this model it recalled every time. Raw replies: `results-2026-10-22.json`.
+
+## First labeled sessions (2026-10-14/15)
+
+`2026-10-snapshots/` holds the first chat review, moved here from the
+`aim` module's `eval/` (it is this site's data): `MEMORY-SNAPSHOT.md`, what
+the assistant could draw on then (includes restricted literals), and
+`REVIEW-QUEUE.md`, the verdicts on the first real chat sessions, judged
+against it. One-off; for live review use the AI Logging threads screen.
