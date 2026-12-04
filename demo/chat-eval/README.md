@@ -10,6 +10,30 @@ persona's "recall first" sentence dropped).
 Run: `ddev drush aim:chatbot-converse /var/www/html/demo/chat-eval/scenarios.yml --repeat=2 --dump=/var/www/html/demo/chat-eval/results.json`
 (`--modes`, `--only` to narrow).
 
+## 2026-12-04: "one exact value per call" wording (free mode, 1 run, 24 turns)
+
+After `aim_recall`'s description, its empty reply and the MCP server
+instructions started saying each recall finds at most one exact value.
+Run one scenario at a time (`--only`) with 45 s between them: the whole
+file at once trips OpenRouter's free-tier rate limit.
+
+| Chat model | Turns ok | Median time |
+| --- | --- | --- |
+| `openrouter/free` (a different model per request) | 21/24 | 4.9 s |
+| `nvidia/nemotron-3.5-super-vl:free`, the 3 misses re-run | 23/24 | - |
+
+All three literal turns gave the right value. The misses on the router were
+broad questions (events, kids this week, services); the named model passed
+the last two, and "Any upcoming events?" is still the known ranking miss.
+The two-value question itself ("What are the reservations number and the
+accounts number?", not in `scenarios.yml`) gave both numbers in the demo
+chatbot (8/8, 2026-11-29), Site Agent and a claude.ai MCP client.
+
+An earlier run the same day failed every recall: the `tool` module update
+of 2026-12-03 left stale cached tool definitions (`MethodSignature::$normalizesResult`
+"must not be accessed before initialization") until `drush cr`. The
+assistant then answered "not recorded", not an error.
+
 ## 2026-11-17: finder inside recall (free mode, 1 run, 24 turns)
 
 After `aim_recall` started returning exact values through the finder

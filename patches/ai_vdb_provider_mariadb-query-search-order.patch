@@ -1,0 +1,60 @@
+diff --git a/src/MariaDBVectorClient.php b/src/MariaDBVectorClient.php
+index aae2cc2..8ac940a 100644
+--- a/src/MariaDBVectorClient.php
++++ b/src/MariaDBVectorClient.php
+@@ -325,12 +325,14 @@ class MariaDBVectorClient {
+       collection_name: $collection_name
+     );
+     
+-    if (empty($filters)) {
+-      $query = "SELECT {$prepared_output_fields} FROM {$escaped_collection_name} LIMIT {$limit} OFFSET {$offset}";
+-    }
+-    else {
+-      $query = "SELECT {$prepared_output_fields} FROM {$escaped_collection_name} {$filters} LIMIT {$limit} OFFSET {$offset}";
+-    }
++    // Order by the primary key so that paging with LIMIT and OFFSET returns
++    // each row once: without ORDER BY, MariaDB may return rows in any order,
++    // and that order can differ from one page to the next. New rows get a
++    // higher id, so rows inserted while paging only add to the last pages.
++    // The id is qualified because the filters can join attribute tables,
++    // which have an id column of their own.
++    $filters = empty($filters) ? '' : " {$filters}";
++    $query = "SELECT {$prepared_output_fields} FROM {$escaped_collection_name}{$filters} ORDER BY {$escaped_collection_name}.id LIMIT {$limit} OFFSET {$offset}";
+     
+     $result = $connection->query($query);
+     if (!$result) {
+diff --git a/tests/src/Unit/MariaDBVectorClientTest.php b/tests/src/Unit/MariaDBVectorClientTest.php
+index d71dc19..e1534a0 100644
+--- a/tests/src/Unit/MariaDBVectorClientTest.php
++++ b/tests/src/Unit/MariaDBVectorClientTest.php
+@@ -110,6 +110,30 @@ final class MariaDBVectorClientTest extends UnitTestCase {
+     $this->assertSame([[1.0, -0.25], [0.0, 0.75]], array_column($rows, 'embedding'));
+   }
+ 
++  /**
++   * Orders query results by id, so pages of LIMIT and OFFSET don't overlap.
++   */
++  #[DataProvider('pagedFilters')]
++  public function testQuerySearchOrdersById(string $filters, string $expected): void {
++    $result = $this->createStub(\mysqli_result::class);
++    $result->method('fetch_assoc')->willReturn(NULL);
++    $db = $this->createMock(\mysqli::class);
++    $db->method('real_escape_string')->willReturnArgument(0);
++    $db->expects($this->once())->method('query')->with($expected)->willReturn($result);
++    (new MariaDBVectorClient())->querySearch('test', ['drupal_entity_id'], $filters, 10, 20, $db);
++  }
++
++  /**
++   * Provides filters with the query each should produce.
++   */
++  public static function pagedFilters(): iterable {
++    yield 'no filters' => ['', 'SELECT `test`.`drupal_entity_id` FROM `test` ORDER BY `test`.id LIMIT 10 OFFSET 20'];
++    yield 'filters' => [
++      "WHERE index_id = 'i'",
++      "SELECT `test`.`drupal_entity_id` FROM `test` WHERE index_id = 'i' ORDER BY `test`.id LIMIT 10 OFFSET 20",
++    ];
++  }
++
+   /**
+    * Rejects unusable projections instead of passing them on to AI Search.
+    */

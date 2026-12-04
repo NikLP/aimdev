@@ -41,10 +41,16 @@ values stand). The chat gate and finder values below were last measured on
 re-run `gold.nikblind.yml` and `gold.agentblind.yml` before relying on them.
 
 **AI defaults** (`/admin/config/ai/settings`, `ai.settings:default_providers`):
-Chat `openrouter` / `nvidia/nemotron-3-ultra-550b-a55b:free`, Decision
+Chat `openrouter` / `nvidia/nemotron-3.5-super-vl:free` (since 2026-12-04;
+`nvidia/nemotron-3-ultra-550b-a55b:free` from 2026-11-24), Decision
 endpoint, Embeddings `openai` / `text-embedding-3-small` (since
 2026-11-24; before that Chat `amazeeio` and Embeddings `ollama` /
-`nomic_embed_text_latest`, which the recipe's values are tuned to).
+`nomic_embed_text_latest`, which the recipe's values are tuned to). The
+OpenRouter account has funds and a workspace guardrail limiting it to free
+models; a model the guardrail doesn't allow fails every chat call with
+"Model blocked by guardrail", so allow a new chat model there before
+switching to it. Avoid `openrouter/free` for evals: it picks a different
+model per request.
 
 **AIM settings** (`/admin/config/aim/settings`, `aim.settings`):
 

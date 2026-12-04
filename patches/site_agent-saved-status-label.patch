@@ -1,0 +1,116 @@
+diff --git a/src/Card/ItemsCardBuilder.php b/src/Card/ItemsCardBuilder.php
+index 1090bc0..60e3184 100644
+--- a/src/Card/ItemsCardBuilder.php
++++ b/src/Card/ItemsCardBuilder.php
+@@ -95,7 +95,7 @@ final class ItemsCardBuilder {
+       ]),
+       'rows' => [[
+         'label' => $this->t('Status'),
+-        'before' => ['#plain_text' => !$entity instanceof EntityPublishedInterface || $entity->isPublished() ? $this->t('Published') : $this->t('Not published')],
++        'before' => ['#plain_text' => $this->status($entity)],
+         'after' => ['#plain_text' => $this->t('Deleted')],
+       ],
+       ],
+@@ -233,11 +233,7 @@ final class ItemsCardBuilder {
+         '@bundle' => $this->preview->bundleLabel($latest),
+         '@label' => $latest->label() ?? '',
+       ]),
+-      'status' => match (TRUE) {
+-        $draft => $this->t('Draft'),
+-        !$published => $this->t('Not published'),
+-        default => $this->t('Published'),
+-      },
++      'status' => $draft ? $this->t('Draft') : $this->status($latest),
+       'rows' => $changed ? $this->preview->compare($live, $latest, $fields === [] ? $this->preview->changedFields($live, $latest) : $fields) : [],
+       'draft' => $draft,
+       // The version CardPublisher checks, for an entity the account may
+@@ -249,4 +245,24 @@ final class ItemsCardBuilder {
+     ];
+   }
+ 
++  /**
++   * Names an entity's status.
++   *
++   * An entity type with no published state, such as a log entry or a user
++   * account, is "Saved" rather than "Published".
++   *
++   * @param \Drupal\Core\Entity\ContentEntityInterface $entity
++   *   The entity.
++   *
++   * @return \Stringable
++   *   The status.
++   */
++  private function status(ContentEntityInterface $entity): \Stringable {
++    return match (TRUE) {
++      !$entity instanceof EntityPublishedInterface => $this->t('Saved'),
++      $entity->isPublished() => $this->t('Published'),
++      default => $this->t('Not published'),
++    };
++  }
++
+ }
+diff --git a/tests/src/Kernel/ResultCardStatusTest.php b/tests/src/Kernel/ResultCardStatusTest.php
+new file mode 100644
+index 0000000..f6f9e1b
+--- /dev/null
++++ b/tests/src/Kernel/ResultCardStatusTest.php
+@@ -0,0 +1,59 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Drupal\Tests\site_agent\Kernel;
++
++use Drupal\node\Entity\Node;
++use Drupal\node\Entity\NodeType;
++use Drupal\site_agent\Entity\ToolCall;
++use Drupal\site_agent\Entity\ToolCallInterface;
++use PHPUnit\Framework\Attributes\Group;
++use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
++
++/**
++ * Tests the status a result card gives each entity a call wrote.
++ */
++#[Group('site_agent')]
++#[RunTestsInSeparateProcesses]
++final class ResultCardStatusTest extends SiteAgentKernelTestBase {
++
++  /**
++   * {@inheritdoc}
++   */
++  protected static $modules = ['node'];
++
++  /**
++   * An entity with no published state is listed as saved, not published.
++   */
++  public function testSavedStatus(): void {
++    $this->installEntitySchema('node');
++    NodeType::create(['type' => 'page', 'name' => 'Page'])->save();
++    $published = Node::create(['type' => 'page', 'title' => 'Visit us', 'uid' => $this->owner->id()]);
++    $published->save();
++    $unpublished = Node::create(['type' => 'page', 'title' => 'Hours', 'uid' => $this->owner->id(), 'status' => FALSE]);
++    $unpublished->save();
++    user_role_grant_permissions($this->owner->getRoles(TRUE)[0], ['access content', 'view own unpublished content']);
++
++    $record = ToolCall::create([
++      'uid' => $this->owner->id(),
++      'thread' => $this->startThread($this->owner)->id(),
++      'call_id' => 'call_saved',
++      'function' => 'write_note',
++      'tool' => 'site_agent_test:write_note',
++      'status' => ToolCallInterface::STATUS_RUN,
++      'targets' => [[
++        'targets' => [
++          'node:' . $published->id(),
++          'node:' . $unpublished->id(),
++          // A user account has no published state.
++          'user:' . $this->owner->id(),
++        ],
++      ],
++      ],
++    ]);
++    $written = $this->container->get('site_agent.items_card_builder')->written($record, NULL, $this->owner, NULL);
++    $this->assertSame(['Published', 'Not published', 'Saved'], array_map(fn (array $item): string => (string) $item['status'], $written['items']));
++  }
++
++}
