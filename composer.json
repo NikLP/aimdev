@@ -43,7 +43,7 @@
         "drupal/simple_oauth": "^6",
         "drupal/site_agent": "^1.0",
         "drupal/token": "^1.17",
-        "drupal/tool": "1.0.x-dev@dev",
+        "drupal/tool": "1.0.x-dev as 1.0.0",
         "drupal/tool_ai_connector": "^1.0@beta",
         "drupal/tool_belt": "@alpha",
         "drupal/tool_belt_content": "@alpha",
