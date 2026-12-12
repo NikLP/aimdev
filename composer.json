@@ -47,7 +47,7 @@
         "drupal/tool_ai_connector": "^1.0@beta",
         "drupal/tool_belt": "@alpha",
         "drupal/tool_belt_content": "@alpha",
-        "drush/drush": "^13.8",
+        "drush/drush": "^13",
         "e0ipso/simple_oauth_21": "^1.13.1"
     },
     "require-dev": {
@@ -55,7 +55,8 @@
         "drupal/config_devel": "^1.13",
         "drupal/core-dev": "^11.4",
         "drupal/devel": "^5.5",
-        "drupal/masquerade": "^2.2"
+        "drupal/masquerade": "^2.2",
+        "drupal/upgrade_status": "^5.1"
     },
     "conflict": {
         "drupal/drupal": "*"
