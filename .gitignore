@@ -76,6 +76,11 @@
 .ddev/homeadditions/
 .ddev/providers/
 .ddev/xhprof/
+# ddev-module-developer add-on (reinstall with `ddev add-on get mandclu/ddev-module-developer`)
+.ddev/addon-metadata/
+.ddev/docker-compose.module-developer.yaml
+.ddev/module-developer/
+.ddev/web-build/Dockerfile.module-developer
 
 # Ignore macOS DS_Store files
 .DS_Store
