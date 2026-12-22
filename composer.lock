@@ -3484,41 +3484,41 @@
         },
         {
             "name": "drupal/mcp_server",
-            "version": "2.0.0-beta8",
+            "version": "2.0.0-beta9",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mcp_server.git",
-                "reference": "2.0.0-beta8"
+                "reference": "2.0.0-beta9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mcp_server-2.0.0-beta8.zip",
-                "reference": "2.0.0-beta8",
-                "shasum": "82de076e2614424b91273d19bd363b2a271b2a82"
+                "url": "https://ftp.drupal.org/files/projects/mcp_server-2.0.0-beta9.zip",
+                "reference": "2.0.0-beta9",
+                "shasum": "aeeac1cd36288a8739f84f5139d0716ef8ad3dc6"
             },
             "require": {
-                "drupal/core": "^10.1 || ^11 || ^12",
+                "drupal/core": "^11.3 || ^12",
                 "mcp/sdk": "^0.10",
                 "php": "^8.3",
                 "psr/simple-cache": "^3.0"
             },
             "conflict": {
                 "drupal/mcp_server_oauth": "<1.0.0-alpha2",
-                "drupal/mcp_server_tool_bridge": "<1.0.0-beta6"
+                "drupal/mcp_server_tool_bridge": "<1.0.0-beta6",
+                "drush/drush": "<13.7"
             },
             "require-dev": {
                 "drupal/coder": "^8 || ^9",
-                "drupal/tool": "1.0.0-beta2",
-                "mglaman/phpstan-drupal": "^1.2.12 || ^2.0",
+                "mglaman/phpstan-drupal": "^2.0",
                 "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^1.12 || ^2.1",
-                "phpstan/phpstan-deprecation-rules": "^1.2 || ^2.0"
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-deprecation-rules": "^2.0"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.0-beta8",
-                    "datestamp": "1796834162",
+                    "version": "2.0.0-beta9",
+                    "datestamp": "1797630354",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Beta releases are not covered by Drupal security advisories."
@@ -3564,7 +3564,7 @@
                 }
             ],
             "description": "Drupal integration module for Model Context Protocol (MCP) using the official mcp/sdk. Enables AI assistants to interact with Drupal resources, content, and APIs through MCP tools, resources, and prompts.",
-            "homepage": "https://www.drupal.org/project/mcp_server",
+            "homepage": "https://classic.drupal.org/project/mcp_server",
             "keywords": [
                 "Actively maintained",
                 "Artificial Intelligence (AI)"
@@ -3573,26 +3573,26 @@
                 "source": "https://drupal.org/project/mcp_server",
                 "issues": "https://drupal.org/project/issues/mcp_server"
             },
-            "published-time": "2026-12-09T16:35:41+00:00"
+            "published-time": "2026-12-18T21:41:07+00:00"
         },
         {
             "name": "drupal/mcp_server_oauth",
-            "version": "1.0.0-alpha3",
+            "version": "1.0.0-alpha4",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mcp_server_oauth.git",
-                "reference": "1.0.0-alpha3"
+                "reference": "1.0.0-alpha4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mcp_server_oauth-1.0.0-alpha3.zip",
-                "reference": "1.0.0-alpha3",
-                "shasum": "aa507bd567045e4f8029f9d490c75fa3700b15d5"
+                "url": "https://ftp.drupal.org/files/projects/mcp_server_oauth-1.0.0-alpha4.zip",
+                "reference": "1.0.0-alpha4",
+                "shasum": "78cc4ccabe6c8623fb969035a570ff42c0d4dcc1"
             },
             "require": {
-                "drupal/core": "^11",
-                "drupal/mcp_server": "^2",
-                "drupal/simple_oauth": "^6",
+                "drupal/core": "^11.1 || ^12",
+                "drupal/mcp_server": "^2.0.0-beta9",
+                "drupal/simple_oauth": "^6.1.5",
                 "drupal/simple_oauth_client_registration": "*",
                 "drupal/simple_oauth_server_metadata": "*",
                 "e0ipso/simple_oauth_21": "^1",
@@ -3601,8 +3601,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.0-alpha3",
-                    "datestamp": "1795629414",
+                    "version": "1.0.0-alpha4",
+                    "datestamp": "1797630334",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Alpha releases are not covered by Drupal security advisories."
@@ -3624,7 +3624,7 @@
                 }
             ],
             "description": "OAuth2 scope-based authorization for MCP Server tools.",
-            "homepage": "https://www.drupal.org/project/mcp_server_oauth",
+            "homepage": "https://classic.drupal.org/project/mcp_server_oauth",
             "keywords": [
                 "Actively maintained",
                 "Artificial Intelligence (AI)"
@@ -3632,34 +3632,34 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/mcp_server_oauth"
             },
-            "published-time": "2026-11-25T17:56:32+00:00"
+            "published-time": "2026-12-18T21:45:14+00:00"
         },
         {
             "name": "drupal/mcp_server_tool_bridge",
-            "version": "1.0.0-beta6",
+            "version": "1.0.0-beta7",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mcp_server_tool_bridge.git",
-                "reference": "1.0.0-beta6"
+                "reference": "1.0.0-beta7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mcp_server_tool_bridge-1.0.0-beta6.zip",
-                "reference": "1.0.0-beta6",
-                "shasum": "afcdf56f5388eb9a42930c20dc8deae2a8de98fd"
+                "url": "https://ftp.drupal.org/files/projects/mcp_server_tool_bridge-1.0.0-beta7.zip",
+                "reference": "1.0.0-beta7",
+                "shasum": "b76991ae612454ae33320c4e46869b498af6a8d0"
             },
             "require": {
-                "drupal/core": "^10 || ^11",
+                "drupal/core": "^11.1 || ^12",
                 "drupal/mcp_server": "^2.0.0-beta5",
-                "drupal/tool": "^1.0.0-beta12",
+                "drupal/tool": "^1.0.0-rc1",
                 "mcp/sdk": "^0.10",
                 "php": "^8.3"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.0-beta6",
-                    "datestamp": "1796834007",
+                    "version": "1.0.0-beta7",
+                    "datestamp": "1797632373",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Beta releases are not covered by Drupal security advisories."
@@ -3686,7 +3686,7 @@
                 }
             ],
             "description": "Bridges Drupal Tool API tools into the MCP protocol via McpToolConfig entities.",
-            "homepage": "https://www.drupal.org/project/mcp_server_tool_bridge",
+            "homepage": "https://classic.drupal.org/project/mcp_server_tool_bridge",
             "keywords": [
                 "Actively maintained",
                 "Artificial Intelligence (AI)"
@@ -3694,7 +3694,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/mcp_server_tool_bridge"
             },
-            "published-time": "2026-12-09T16:33:06+00:00"
+            "published-time": "2026-12-18T22:19:12+00:00"
         },
         {
             "name": "drupal/modeler_api",
@@ -6255,16 +6255,16 @@
         },
         {
             "name": "mck89/peast",
-            "version": "v1.18.3",
+            "version": "v1.18.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mck89/peast.git",
-                "reference": "53b82702c25d709b4d51d10709412e090f6eb878"
+                "reference": "2fd11feda82a8ba9af6fb5723f1da1c3f5792eac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mck89/peast/zipball/53b82702c25d709b4d51d10709412e090f6eb878",
-                "reference": "53b82702c25d709b4d51d10709412e090f6eb878",
+                "url": "https://api.github.com/repos/mck89/peast/zipball/2fd11feda82a8ba9af6fb5723f1da1c3f5792eac",
+                "reference": "2fd11feda82a8ba9af6fb5723f1da1c3f5792eac",
                 "shasum": ""
             },
             "require": {
@@ -6278,7 +6278,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.18.3-dev"
+                    "dev-master": "1.18.4-dev"
                 }
             },
             "autoload": {
@@ -6299,10 +6299,10 @@
             "description": "Peast is PHP library that generates AST for JavaScript code",
             "support": {
                 "issues": "https://github.com/mck89/peast/issues",
-                "source": "https://github.com/mck89/peast/tree/v1.18.3"
+                "source": "https://github.com/mck89/peast/tree/v1.18.4"
             },
-            "time": "2026-11-25T12:29:06+00:00",
-            "published-time": "2026-11-25T12:30:02+00:00"
+            "time": "2026-12-18T07:27:59+00:00",
+            "published-time": "2026-12-18T07:30:04+00:00"
         },
         {
             "name": "mcp/sdk",
@@ -12270,16 +12270,16 @@
         },
         {
             "name": "twig/html-extra",
-            "version": "v3.31.1",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/html-extra.git",
-                "reference": "e25770102c1447ba769fedb76552864a7c82d900"
+                "reference": "1831727b582e0e12f4bf57dd81a80735c8d887df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/html-extra/zipball/e25770102c1447ba769fedb76552864a7c82d900",
-                "reference": "e25770102c1447ba769fedb76552864a7c82d900",
+                "url": "https://api.github.com/repos/twigphp/html-extra/zipball/1831727b582e0e12f4bf57dd81a80735c8d887df",
+                "reference": "1831727b582e0e12f4bf57dd81a80735c8d887df",
                 "shasum": ""
             },
             "require": {
@@ -12322,7 +12322,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/html-extra/tree/v3.31.1"
+                "source": "https://github.com/twigphp/html-extra/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -12334,21 +12334,21 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T11:48:58+00:00",
-            "published-time": "2026-11-24T12:48:56+00:00"
+            "time": "2026-12-06T22:05:29+00:00",
+            "published-time": "2026-12-19T18:44:05+00:00"
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
@@ -12403,7 +12403,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -12415,8 +12415,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00",
-            "published-time": "2026-11-24T12:48:53+00:00"
+            "time": "2026-12-21T07:59:46+00:00",
+            "published-time": "2026-12-21T08:00:16+00:00"
         },
         {
             "name": "webmozart/assert",
