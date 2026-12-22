@@ -33,17 +33,28 @@ Each is listed as the UI label, then the config key. "Tuned to" names the
 model a value was measured on: if you change that model, re-check the
 value, because thresholds don't carry over from one model to another.
 "Decision endpoint" is an appropriate SystemOne-compatible decision model
-endpoint, reached through the TypeSafe AI provider (`typesafeai`). The
+endpoint: SubQ's `subq-snap-1.3`, reached through the SystemOne provider
+(`ai_provider_systemone`) as `systemone:subq` (connection `subq`, since
+2026-12-22; before that `subq-snap-1.2` through the TypeSafe AI provider,
+`typesafeai`). The
 verifier and grounded values were re-measured on `subq-snap-1.2` on
 2026-11-12 (scores identical to `subq-snap-1.1` on every item, so the
-values stand). The chat gate and finder values below were last measured on
-`subq-snap-1.1` (2026-11-01) and the default Decision model is now 1.2, so
-re-run `gold.nikblind.yml` and `gold.agentblind.yml` before relying on them.
+values stand). On 2026-12-22 the verifier, grounding, time and pair sets
+and the literals gold sets (seed, blind, nikblind, agentblind, paraphrase,
+restricted) gave identical scores on every answer through both providers,
+and again on `subq-snap-1.3` against 1.2 (1.2 is past its shutdown date and
+appears to serve 1.3), so no threshold moved with either change (those literals runs use
+the finder's own thresholds, not the gate's). The chat gate values below
+were last measured on `subq-snap-1.1` (2026-11-01), so re-run
+`gold.nikblind.yml` and `gold.agentblind.yml` at the gate's values before
+relying on them.
 
 **AI defaults** (`/admin/config/ai/settings`, `ai.settings:default_providers`):
 Chat `openrouter` / `nvidia/nemotron-3.5-super-vl:free` (since 2026-12-04;
-`nvidia/nemotron-3-ultra-550b-a55b:free` from 2026-11-24), Decision
-endpoint, Embeddings `openai` / `text-embedding-3-small` (since
+`nvidia/nemotron-3-ultra-550b-a55b:free` from 2026-11-24); Decision,
+Moderation and Text classification `systemone:subq` / `subq-snap-1.3`
+(moderation categories and threshold are on the connection, at
+`/admin/config/ai/providers/systemone`); Embeddings `openai` / `text-embedding-3-small` (since
 2026-11-24; before that Chat `amazeeio` and Embeddings `ollama` /
 `nomic_embed_text_latest`, which the recipe's values are tuned to). The
 OpenRouter account has funds and a workspace guardrail limiting it to free
@@ -58,13 +69,13 @@ model per request.
 | --- | --- | --- | --- | --- |
 | Models > Consolidation classifier > Backend, Decision model | `activities.consolidation` | Decision API, decision endpoint | Chat, site default | - |
 | Models > Merge verifier > Backend, Decision model | `activities.verifier` | Decision API, decision endpoint | Chat, site default | - |
-| Models > Merge verifier > Verifier threshold | `activities.verifier.threshold` | 0.9 (recipe) | 0.5 | Decision endpoint (`subq-snap-1.2`, hard merge set 2026-11-12) |
+| Models > Merge verifier > Verifier threshold | `activities.verifier.threshold` | 0.9 (recipe) | 0.5 | Decision endpoint (`subq-snap-1.2`, hard merge set 2026-11-12; identical on 1.3 2026-12-22) |
 | Models > Grounded check > Decision model | `activities.grounding` | Decision endpoint | none | - |
-| Models > Grounded check > Grounded threshold | `activities.grounding.threshold` | 0.7 | 0.7 | Decision endpoint (`subq-snap-1.2`, grounding set 2026-11-12) |
+| Models > Grounded check > Grounded threshold | `activities.grounding.threshold` | 0.7 | 0.7 | Decision endpoint (`subq-snap-1.2`, grounding set 2026-11-12; identical on 1.3 2026-12-22) |
 | Models > Grounded check > Mode | `grounding_mode` | Demote (since 2026-11-01, ADR-0065) | Off | - |
 | Models > Grounded check > Time check | `time_check_mode` | Flag | Off | - |
-| Models > Grounded check > Time-bound threshold | `activities.grounding.time_threshold` | 0.3 | 0.3 | Decision endpoint (`subq-snap-1.2`, time gold set 2026-11-12, ADR-0057) |
-| (not on the form) | `activities.grounding.max_questions` | 16 | 16 | Decision endpoint's per-call question cap |
+| Models > Grounded check > Time-bound threshold | `activities.grounding.time_threshold` | 0.3 | 0.3 | Decision endpoint (`subq-snap-1.2`, time gold set 2026-11-12, ADR-0057; identical on 1.3 2026-12-22) |
+| (not on the form) | `activities.grounding.max_questions` | 16 | 16 | aim's own group size; SubQ accepts up to 256 questions a call (measured 2026-12-22) |
 | Consolidation > Comparison distance | `compare_distance` | 0.50 (0.45 on nomic) | 0.45 | `text-embedding-3-small` (lifecycle pairs 2026-11-24, measured through re-embedded text; neighbors use the stored vector since 2026-11-27, 0.01-0.025 closer, so recheck on the next retune) |
 | Recall > Recall maximum distance | `recall_max_distance` | 0.66 (recipe sets 0.60, for nomic) | 0.48 | `text-embedding-3-small` ([recall-eval](recall-eval/README.md) 2026-11-24) |
 | Recall > Recall gap | `recall_gap` | 0.1 (0 on nomic) | 0 | `text-embedding-3-small` (recall-eval 2026-11-24) |

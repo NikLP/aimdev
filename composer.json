@@ -24,7 +24,7 @@
         "drupal/ai_provider_ollama": "^1.2@RC",
         "drupal/ai_provider_openai": "^1.2",
         "drupal/ai_provider_openrouter": "^1.1",
-        "drupal/ai_provider_typesafeai": "^1.1@beta",
+        "drupal/ai_provider_systemone": "^1.0@beta",
         "drupal/ai_search": "^1.3@alpha",
         "drupal/ai_vdb_provider_mariadb": "^1.0",
         "drupal/annotations": "^2.0@alpha",
@@ -82,9 +82,6 @@
     },
     "extra": {
         "patches": {
-            "drupal/ai_provider_typesafeai": {
-                "listModels() accepts OpenAI-style /models responses (subq)": "patches/ai_provider_typesafeai-listmodels-openai-shape.patch"
-            },
             "drupal/site_agent": {
                 "Tell a tool when a person approved its call (SiteAgentInvokerCapability::PersonApproved)": "patches/site_agent-person-approved-invoker.patch"
             }

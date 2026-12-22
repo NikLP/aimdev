@@ -1,18 +1,6 @@
 {
-    "_hash": "a4215e53d20fd76b353b956ebe5e1601a98fc34ce507ef3300e755fffa894e0e",
+    "_hash": "e97b89f48392c321068967531c0a3dcab173ee83c6fb0e97d591f180a4935af6",
     "patches": {
-        "drupal/ai_provider_typesafeai": [
-            {
-                "package": "drupal/ai_provider_typesafeai",
-                "description": "listModels() accepts OpenAI-style /models responses (subq)",
-                "url": "patches/ai_provider_typesafeai-listmodels-openai-shape.patch",
-                "sha256": "47c03f658a3e3ff5dc1562328e5c06d0044c223c92368922d253a33c8f19b5be",
-                "depth": 1,
-                "extra": {
-                    "provenance": "root"
-                }
-            }
-        ],
         "drupal/site_agent": [
             {
                 "package": "drupal/site_agent",
