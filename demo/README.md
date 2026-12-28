@@ -20,7 +20,7 @@ Run `node demo/preflight.js` before going on stage.
 
 ## After a rebuild
 
-Follow the recipe README's "Fresh install", including step 9 (MCP over
+Follow the recipe README's "Fresh install", including step 10 (MCP over
 OAuth). This site's key path for it is `/var/www/html/keys` (the keys
 survive a reinstall). Then set the models and settings below, and run
 `node demo/preflight.js`.
