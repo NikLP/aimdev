@@ -32,6 +32,10 @@ hand after it is applied.
 Each is listed as the UI label, then the config key. "Tuned to" names the
 model a value was measured on: if you change that model, re-check the
 value, because thresholds don't carry over from one model to another.
+The five aim thresholds also record that model in `aim.settings:tuned_for`,
+which `drush aim:status` checks: after a reinstall set it to match this table
+(`drush cset aim.settings tuned_for.<name> <model>`; saving a changed value on
+the form does it for you).
 "Decision endpoint" is an appropriate SystemOne-compatible decision model
 endpoint: SubQ's `subq-snap-1.3`, reached through the SystemOne provider
 (`ai_provider_systemone`) as `systemone:subq` (connection `subq`, since
@@ -45,9 +49,7 @@ restricted) gave identical scores on every answer through both providers,
 and again on `subq-snap-1.3` against 1.2 (1.2 is past its shutdown date and
 appears to serve 1.3), so no threshold moved with either change (those literals runs use
 the finder's own thresholds, not the gate's). The chat gate values below
-were last measured on `subq-snap-1.1` (2026-11-01), so re-run
-`gold.nikblind.yml` and `gold.agentblind.yml` at the gate's values before
-relying on them.
+were re-measured on `subq-snap-1.3` on 2026-12-28.
 
 **AI defaults** (`/admin/config/ai/settings`, `ai.settings:default_providers`):
 Chat `openrouter` / `nvidia/nemotron-3.5-super-vl:free` (since 2026-12-04;
@@ -119,6 +121,8 @@ site-wide, so neither aim nor the recipe writes it):
 (`settings.plugin_configuration.gate_match_threshold`) 0.8 and Gate choice
 margin (`gate_choice_margin`) 0.4. Both were tuned with the decision endpoint as the
 Decision default, since the finder uses the default Decision model;
-re-checked 2026-11-01 on `subq-snap-1.1` with `gold.nikblind.yml` and
-`gold.agentblind.yml` (no pools): at 0.8 all 45 answerable hit and all 29
-unanswerable got none; at 0.7 one wrong value is served.
+re-checked 2026-12-28 on `subq-snap-1.3` with `gold.nikblind.yml` and
+`gold.agentblind.yml` (no pools): at 0.8 / 0.4, 44 of 45 answerable hit, none
+wrong, and all 29 unanswerable got none. The miss is "phone #" (0.75), which
+falls through to the assistant. 0.7 scored 45 and 29 on this run but served one wrong
+value on `subq-snap-1.1` (2026-11-01, when 0.8 hit all 45), so 0.8 stays.
